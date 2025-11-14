@@ -41,7 +41,7 @@ public class CategoryServiceImpl implements CategoryService {
         Category savedCategory = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
 
-        category.setCategoryId(categoryId);
+        category.setCategoryId(savedCategory.getCategoryId());
         savedCategory = categoryRepository.save(category);
 
         return savedCategory;
